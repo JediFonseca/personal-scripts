@@ -80,6 +80,7 @@ declare -A flatpak_packages=(
 	["org.soundconverter.SoundConverter"]="Sound Converter"
 	["com.bitwarden.desktop"]="BitWarden"
 	["org.torproject.torbrowser"]="Tor Browser"
+	["org.fkoehler.KTailctl"]="KTailctl"
 )
 
 declare -A deb_downloads=(
