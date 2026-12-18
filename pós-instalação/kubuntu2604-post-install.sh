@@ -81,6 +81,7 @@ declare -A flatpak_packages=(
 	["com.bitwarden.desktop"]="BitWarden"
 	["org.torproject.torbrowser"]="Tor Browser"
 	["org.fkoehler.KTailctl"]="KTailctl"
+	["org.kde.filelight"]="Filelight"
 )
 
 declare -A deb_downloads=(
