@@ -60,6 +60,7 @@ declare -A apt_packages=(
 	["git"]="Git"
 	["sshfs"]="sshfs"
 	["members"]="members"
+	["snapd"]="snapd"
 )
 
 declare -A flatpak_packages=(
