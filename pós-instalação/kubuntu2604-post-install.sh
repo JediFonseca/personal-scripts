@@ -193,8 +193,8 @@ echo
 dependencies_installation () {
 
 echo -e "${coloryellow}Instalando o \"flatpak\" e adicionando o repositório \"Flathub\"...${nocolor}"
-sudo apt update
-sudo apt install flatpak -y
+sudo apt-get update
+sudo apt-get install flatpak -y
 sudo flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 echo -e "${coloryellow}Fase de instalação de dependências finalizada.${nocolor}"
@@ -205,16 +205,16 @@ echo -e "${coloryellow}Fase de instalação de dependências finalizada.${nocolo
 apt_installation () {
 echo -e "${coloryellow}Iniciando instalação dos pacotes \"apt\".${nocolor}"
 echo
-sudo apt update
-sudo apt install --reinstall -y "${!apt_packages[@]}"
+sudo apt-get update
+sudo apt-get install --reinstall -y "${!apt_packages[@]}"
 echo
 echo -e "${coloryellow}Instalando o \"Brave Origin\"...${nocolor}"
 curl -fsS https://dl.brave.com/install.sh | FLAVOR=origin sh
 echo
 echo -e "${coloryellow}Executando a limpeza pós instalação...${nocolor}"
 echo
-sudo apt autoremove --purge -y
-sudo apt clean -y
+sudo apt-get autoremove --purge -y
+sudo apt-get clean -y
 }
 
 # --------------------------------------------------------------------------------------------------------
@@ -241,7 +241,7 @@ done
 deb_installation () {
 echo -e "${coloryellow}Iniciando a instalação dos pacotes .deb.${nocolor}"
 echo
-sudo apt install -y "$HOME/Downloads/DEBs/"*.deb
+sudo apt-get install -y "$HOME/Downloads/DEBs/"*.deb
 }
 
 # --------------------------------------------------------------------------------------------------------
@@ -263,9 +263,9 @@ chmod +x "$HOME/Downloads/AppImages/"*.AppImage
 remove_packages_list () {
 echo -e "${coloryellow}Desinstalando os pacotes indesejados.${nocolor}"
 echo
-sudo apt remove -y "${!remove_packages[@]}"
-sudo apt autoremove -y
-sudo apt autoclean -y
+sudo apt-get remove -y "${!remove_packages[@]}"
+sudo apt-get autoremove -y
+sudo apt-get autoclean -y
 }
 
 # --------------------------------------------------------------------------------------------------------
