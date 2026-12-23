@@ -53,13 +53,13 @@ for input in "$@"; do
 done
 
 echo
-echo "${cyan}=================================${nocolor}"
-echo "${cyan}=           RESUMO              =${nocolor}"
-echo "${cyan}=================================${nocolor}"
-echo "${yellow}Convertidos:${nocolor} $success"
-echo "${yellow}Falhas:${nocolor}      $failed"
-echo "${yellow}Ignorados:${nocolor}   $skipped"
-echo "${cyan}=================================${nocolor}"
+echo -e "${cyan}=================================${nocolor}"
+echo -e "${cyan}=           RESUMO              =${nocolor}"
+echo -e "${cyan}=================================${nocolor}"
+echo -e "${yellow}Convertidos:${nocolor} $success"
+echo -e "${yellow}Falhas:${nocolor}      $failed"
+echo -e "${yellow}Ignorados:${nocolor}   $skipped"
+echo -e "${cyan}=================================${nocolor}"
 
 echo -en "${yellow}\nTarefa encerrada! Pressione ENTER para fechar.${nocolor}"
 read -r
