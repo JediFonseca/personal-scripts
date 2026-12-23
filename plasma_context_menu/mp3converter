@@ -1,0 +1,65 @@
+#!/bin/bash
+
+# Script para conversão de áudios para MP3 320kbps via menu de contexto do Dolphin.
+#
+# 1. Colar este script em "~/.local/bin" e dar permissões de execução.
+# 2. Colar o arquivo .desktop correspondente em "~/.local/share/kio/servicemenus/" e dar permissões de execução.
+# 3. Reiniciar o Dolphin.
+
+set -u
+
+cyan='\033[0;36m'
+yellow='\033[1;33m'
+red='\033[0;31m'
+nocolor='\033[0m'
+
+success=0
+failed=0
+skipped=0
+
+command -v ffmpeg &> /dev/null || {
+    echo -e "\n${red}Erro:${nocolor} ffmpeg não encontrado."
+    echo -en "\n${yellow}Pressione ENTER para fechar a janela.${nocolor}"
+    read -r
+    exit 1
+}
+
+for input in "$@"; do
+
+    # Define o nome do arquivo de saída.
+    output="${input%.*}.mp3"
+
+    # Não sobrescreve arquivos existentes.
+    if [[ -e "$output" ]]; then
+        echo -e "\n${yellow}Ignorado (destino já existe):${nocolor} $output"
+        ((skipped+=1))
+        continue
+    fi
+
+    echo -e "\n${yellow}Convertendo:${nocolor} $input"
+
+    if ffmpeg -hide_banner -n -i "$input" -c:a libmp3lame -b:a 320k "$output"; then
+
+        ((success+=1))
+
+    else
+
+        echo -e "${red}Falha na conversão:${nocolor} $input"
+        ((failed+=1))
+        rm -f -- "$output"
+
+    fi
+
+done
+
+echo
+echo "${cyan}=================================${nocolor}"
+echo "${cyan}=           RESUMO              =${nocolor}"
+echo "${cyan}=================================${nocolor}"
+echo "${yellow}Convertidos:${nocolor} $success"
+echo "${yellow}Falhas:${nocolor}      $failed"
+echo "${yellow}Ignorados:${nocolor}   $skipped"
+echo "${cyan}=================================${nocolor}"
+
+echo -en "${yellow}\nTarefa encerrada! Pressione ENTER para fechar.${nocolor}"
+read -r

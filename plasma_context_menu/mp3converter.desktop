@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+Name=Converter áudio para MP3
+Icon=audio-x-generic
+MimeType=audio/*;
+X-KDE-Submenu=Conversão de áudio
+Actions=convertCbr;
+
+[Desktop Action convertCbr]
+Name=MP3 (CBR - 320 kbps)
+Icon=audio-x-generic
+Exec=konsole -e /home/jedifonseca/.local/bin/mp3converter %F
