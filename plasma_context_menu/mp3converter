@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script para conversão de áudios para MP3 320kbps via menu de contexto do Dolphin.
+# Script para conversão de áudios e vídeos para MP3 320kbps via menu de contexto do Dolphin.
 #
 # 1. Colar este script em "~/.local/bin" e dar permissões de execução.
 # 2. Colar o arquivo .desktop correspondente em "~/.local/share/kio/servicemenus/" e dar permissões de execução.
