@@ -27,7 +27,8 @@ command -v ffmpeg &> /dev/null || {
 for input in "$@"; do
 
     # Define o nome do arquivo de saída.
-    output="${input%.*}.mp3"
+    cd -- "$(dirname -- "$input")"
+    output=$(basename "$input" | sed 's/\.[^.]*$/.mp3/')
 
     # Não sobrescreve arquivos existentes.
     if [[ -e "$output" ]]; then
