@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Service
-Name=Converter áudio para MP3
+Name=Converter para MP3
 Icon=audio-x-generic
-MimeType=audio/*;
+MimeType=audio/*;video/*;
 X-KDE-Submenu=Conversão de áudio
 Actions=convertCbr;
 
