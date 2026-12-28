@@ -30,22 +30,25 @@ for input in "$@"; do
     cd -- "$(dirname -- "$input")"
     output=$(basename "$input" | sed 's/\.[^.]*$/.mp3/')
 
+    #Define o nome para exibição
+    input_name=$(basename "$input")
+
     # Não sobrescreve arquivos existentes.
     if [[ -e "$output" ]]; then
-        echo -e "\n${yellow}Ignorado (destino já existe):${nocolor} $output"
+        echo -e "\n${yellow}Ignorado (destino já existe):${nocolor} $input_name --> $output"
         ((skipped+=1))
         continue
     fi
 
-    echo -e "\n${yellow}Convertendo:${nocolor} $input"
+    echo -e "\n${cyan}Convertendo:${nocolor} $input_name --> $output"
 
-    if ffmpeg -hide_banner -n -i "$input" -map 0:a:0 -vn -c:a libmp3lame -b:a 320k "$output"; then
+    if ffmpeg -hide_banner -n -i "$input" -map 0:a:0 -vn -c:a libmp3lame -b:a 320k "$output" &> /dev/null; then
 
         ((success+=1))
 
     else
 
-        echo -e "${red}Falha na conversão:${nocolor} $input"
+        echo -e "${red}\nFalha na conversão:${nocolor} $input_name --> $output"
         ((failed+=1))
         rm -f -- "$output"
 
